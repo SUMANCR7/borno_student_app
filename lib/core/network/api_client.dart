@@ -4,11 +4,12 @@
 import 'package:dio/dio.dart';
 
 import '../constants/api_constants.dart';
+import '../storage/token_storage.dart';
 
 class ApiClient {
   late final Dio dio;
 
-  ApiClient() {
+  ApiClient(TokenStorage tokenStorage) {
     dio = Dio(
       BaseOptions(
         baseUrl: ApiConstants.baseUrl,
@@ -21,5 +22,34 @@ class ApiClient {
         },
       ),
     );
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          final token = await tokenStorage.getAccessToken();
+
+          if (token != null && token.isNotEmpty) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
+
+          handler.next(options);
+        },
+      ),
+    );
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

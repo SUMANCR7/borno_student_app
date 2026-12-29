@@ -1,4 +1,5 @@
 
+import 'package:borno_student_application/features/courses/data/course_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'core/network/api_client.dart';
@@ -6,24 +7,30 @@ import 'core/storage/token_storage.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/auth/presentation/controllers/auth_controllers.dart';
 import 'features/auth/presentation/screens/login_screen.dart';
+import 'features/courses/presentation/controllers/course_controller.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  Get.put(ApiClient());
-  Get.put(TokenStorage());
+  final tokenStorage = TokenStorage();
+  final apiClient = ApiClient(tokenStorage);
 
-  Get.put(
-    AuthRepository(
-      Get.find<ApiClient>(),
-      Get.find<TokenStorage>(),
-    ),
+  final authRepository = AuthRepository(
+    apiClient,
+    tokenStorage,
   );
 
-  Get.put(
-    AuthController(
-      Get.find<AuthRepository>(),
-    ),
+  final courseRepository = CourseRepository(apiClient);
+
+  Get.put<TokenStorage>(tokenStorage);
+  Get.put<ApiClient>(apiClient);
+  Get.put<AuthRepository>(authRepository);
+  Get.put<AuthController>(
+    AuthController(authRepository),
+  );
+  Get.put<CourseRepository>(courseRepository);
+  Get.put<CourseController>(
+    CourseController(courseRepository),
   );
 
   runApp(const BornoStudentApp());
