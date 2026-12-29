@@ -31,14 +31,19 @@ class LessonPlaybackController extends GetxController {
       // Get playback URL from backend.
       final playback = await _repository.getLessonPlayback(lessonId);
 
-      print('VIDEO KIND: ${playback.kind}');
-      print('VIDEO MIME TYPE: ${playback.mimeType}');
-      print('VIDEO DURATION: ${playback.durationSeconds}');
-      print('RESUME POSITION: ${playback.resumeAtSeconds}');
-      print('HLS AVAILABLE: ${playback.hlsUrl != null && playback.hlsUrl!.isNotEmpty}');
+
+      print('VIDEO URL: ${playback.url}');
+      print('HLS URL: ${playback.hlsUrl}');
+      print('MIME TYPE: ${playback.mimeType}');
+      print('KIND: ${playback.kind}');
 
       // Use HLS URL when available, otherwise use normal URL.
-      final videoUrl = playback.url;
+
+      final videoUrl =
+      playback.hlsUrl != null &&
+          playback.hlsUrl!.isNotEmpty
+          ? playback.hlsUrl!
+          : playback.url;
 
       if (videoUrl.isEmpty) {
         throw Exception('Video URL is not available.');

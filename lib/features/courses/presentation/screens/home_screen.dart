@@ -204,8 +204,25 @@ class CourseCard extends StatelessWidget {
             return _thumbnailPlaceholder();
           },
 
+          imageBuilder: (context, imageProvider) {
+            debugPrint('THUMBNAIL IMAGE BUILT: ${course.title}');
+            return Image(
+              image: imageProvider,
+              fit: BoxFit.contain,
+              width: double.infinity,
+              height: 130,
+              errorBuilder: (context, error, stackTrace) {
+                debugPrint('IMAGE RENDER ERROR: $error');
+
+                return const Center(
+                  child: Text('RENDER FAILED'),
+                );
+              },
+            );
+          },
+
           errorWidget: (context, url, error) {
-            debugPrint('IMAGE ERROR: $error');
+            debugPrint('THUMBNAIL ERROR: $error');
             return _thumbnailPlaceholder();
           },
 
