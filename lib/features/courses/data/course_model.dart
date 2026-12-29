@@ -44,10 +44,7 @@ class CourseModel {
       return int.tryParse(value?.toString() ?? '') ?? 0;
     }
 
-    // print('COURSE TITLE: ${json['title']}');
-    // print('COURSE PRICE: ${json['price']}');
-    // print('THUMBNAIL URL: ${json['thumbnailUrl']}');
-    // print('IS ENROLLED: ${json['isEnrolled']}');
+
 
     return CourseModel(
       id: json['id']?.toString() ?? '',

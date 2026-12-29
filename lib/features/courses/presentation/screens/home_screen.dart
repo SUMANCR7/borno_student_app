@@ -9,6 +9,11 @@ import '../../../../core/storage/token_storage.dart';
 import '../../data/course_model.dart';
 import '../controllers/course_controller.dart';
 
+import '../controllers/course_details_controller.dart';
+import 'course_details_screen.dart';
+
+import '../../data/course_repository.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -229,8 +234,22 @@ class CourseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      clipBehavior: Clip.antiAlias,
-      elevation: 1,
+        clipBehavior: Clip.antiAlias,
+        elevation: 1,
+        child: InkWell(
+          onTap: () {
+            Get.to(
+                  () => const CourseDetailsScreen(),
+              binding: BindingsBuilder(() {
+                Get.put<CourseDetailsController>(
+                  CourseDetailsController(
+                    Get.find<CourseRepository>(),
+                    course.id,
+                  ),
+                );
+              }),
+            );
+          },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -339,6 +358,7 @@ class CourseCard extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

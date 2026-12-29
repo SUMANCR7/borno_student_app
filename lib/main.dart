@@ -8,6 +8,7 @@ import 'features/auth/data/auth_repository.dart';
 import 'features/auth/presentation/controllers/auth_controllers.dart';
 import 'features/auth/presentation/screens/login_screen.dart';
 import 'features/courses/presentation/controllers/course_controller.dart';
+import 'features/lessons/data/lesson_repository.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +23,9 @@ void main() {
 
   final courseRepository = CourseRepository(apiClient);
 
+  final lessonRepository = LessonRepository(apiClient);
+
+  Get.put<LessonRepository>(lessonRepository);
   Get.put<TokenStorage>(tokenStorage);
   Get.put<ApiClient>(apiClient);
   Get.put<AuthRepository>(authRepository);
