@@ -25,6 +25,25 @@ The application allows students to authenticate, explore available courses, sear
 - Video Player – Lesson video playback
 - Connectivity Plus – Network connectivity support
 
+## ScreenShots of this Application
+
+## Login Screen
+![img.png](img.png)
+
+## Home Screen
+![img_1.png](img_1.png)
+![img_2.png](img_2.png)
+
+## Search filtered
+![img_3.png](img_3.png)
+
+## Course Details
+![img_4.png](img_4.png)
+
+## Course Lessons
+![img_5.png](img_5.png)
+
+
 ## Project Architecture
 
 The project follows a feature-based folder structure with separation of responsibilities.
