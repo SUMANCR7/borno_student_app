@@ -1,10 +1,30 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'core/network/api_client.dart';
+import 'core/storage/token_storage.dart';
+import 'features/auth/data/auth_repository.dart';
+import 'features/auth/presentation/controllers/auth_controllers.dart';
 import 'features/auth/presentation/screens/login_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+
+  Get.put(ApiClient());
+  Get.put(TokenStorage());
+
+  Get.put(
+    AuthRepository(
+      Get.find<ApiClient>(),
+      Get.find<TokenStorage>(),
+    ),
+  );
+
+  Get.put(
+    AuthController(
+      Get.find<AuthRepository>(),
+    ),
+  );
 
   runApp(const BornoStudentApp());
 }
